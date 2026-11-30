@@ -16,7 +16,7 @@ include('lib/sql.lib.php');
 include('parties-communes/entete.php');
 
 /******* GESTION DU TRI ************/
-$tri = $_GET['tri'] ?? 'aleatoire';
+$tri = ($_GET['tri']) ?? 'aleatoire';
 
 //remarquez l'utilisation de l'opérateur de COALESCENCE DES VALEURS NULLE (??)
 $filtre = $_GET['filtre'] ?? 'tous';
@@ -41,8 +41,8 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 					<!-- Gabarit pour le choix d'un thème -->
 
 					<?php foreach ($themes as $unTheme) : ?>
-						<option <?= ($unTheme->id == $filtre) ? "selected" : ""; ?>
-							 value="<?= $unTheme->id; ?>">
+						<option <?= ($unTheme->id == $filtre) ? " selected " : ""; ?>
+							 value="<?= $unTheme->id; ?>" >
 							<?= $unTheme->nom; ?>
 						</option>
 					<?php endforeach; ?>
@@ -53,17 +53,13 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 				<label for="tri">Trier par : </label>
 				<select name="tri" id="tri">
 					<option <?= ($tri == 'RAND()') ? ' selected ' : ''; ?> value="RAND()">Aléatoire</option>
-					<option <?= ($tri == 'ventesDESC') ? ' selected ' : ''; ?> value="ventesDESC">Meilleur vendeur</option>
-					<option <?= ($tri == 'prixASC') ? ' selected ' : ''; ?> value="prixASC">Prix / ascendant</option>
-					<option <?= ($tri == 'prixDESC') ? ' selected ' : ''; ?> value="prixDESC">Prix / descendant</option>
-
-					<!-- Les trois options suivantes sont désactivées pour le moment -->
-
-					<!-- 
-					<option <?= ($tri == 'nomASC') ? ' selected ' : ''; ?> value="nomASC">Alpha / ascendant</option>
-					<option <?= ($tri == 'nomDESC') ? ' selected ' : ''; ?> value="nomDESC">Alpha / descendant</option>
-					<option <?= ($tri == 'dacDESC') ? ' selected ' : ''; ?> value="dacDESC">Nouveauté</option> 
-					-->
+					<option <?= ($tri == 'ventes DESC') ? ' selected ' : ''; ?> value="ventes DESC">Meilleur vendeur</option>
+					<option <?= ($tri == 'prix ASC') ? ' selected ' : ''; ?> value="prix ASC">Prix / ascendant</option>
+					<option <?= ($tri == 'prix DESC') ? ' selected ' : ''; ?> value="prix DESC">Prix / descendant</option>
+					<option <?= ($tri == 'nom ASC') ? ' selected ' : ''; ?> value="nom ASC">Alpha / ascendant</option>
+					<option <?= ($tri == 'nom DESC') ? ' selected ' : ''; ?> value="nom DESC">Alpha / descendant</option>
+					<option <?= ($tri == 'dac DESC') ? ' selected ' : ''; ?> value="dac DESC">Nouveauté</option> 
+					
 
 				</select>
 			</div>

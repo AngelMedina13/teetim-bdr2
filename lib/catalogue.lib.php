@@ -18,11 +18,11 @@ function obtenirProduits($cnx, $filtre, $tri){
   $clauseWhere = ($filtre!='tous') ? " WHERE thm_id=? " : "";
   //on vérifie que le tri est acceptable (whitelisting)
 
-  $trisAcceptables = ['prix DESC', 'prix ASC', 'nom DESC', 'nom ASC', 'ventes DESC', 'dax DESC'];
+  $trisAcceptables = ['prix DESC', 'prix ASC', 'nom DESC', 'nom ASC', 'ventes DESC', 'ventes AC', 'dac DESC'];
   $tri = (in_array($tri, $trisAcceptables)) ? $tri : 'RAND()';
   $params = ($filtre!='tous')  ? [$filtre] : [];
   return lire($cnx, "SELECT * FROM produit $clauseWhere ORDER BY $tri", $params);
 
 }
-
+?>
 
