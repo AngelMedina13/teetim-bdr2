@@ -12,7 +12,7 @@ include('lib/catalogue.lib.php');
 $page = 'teeshirts';
 
 // Inclure la partie de haut de la page.
-include('lib/sql.lib.php');
+
 include('parties-communes/entete.php');
 
 /******* GESTION DU TRI ************/
@@ -85,6 +85,7 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 				<span class="prix">
 					<?= $formatteurMontants->formatCurrency($prd->prix, 'CAD'); ?>
 				</span>
+				<a href="panier-gestion.php?action=ajouter&pid=<?= $prd->id; ?>"><button>Ajouter article</button></a>
 			</div>
 		<?php endforeach; ?>
 	</article>
