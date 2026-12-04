@@ -30,7 +30,7 @@ function connexion(){
  *                      Par défaut ce tableau est vide.
  * @return PDOStatement|false Le résultat de la requête ou false si la requête échoue.
  */
-function requette($cnx, $req, $param=[]){
+function requete($cnx, $req, $param=[]){
     $stmt = $cnx->prepare($req);
     if($stmt === false){
         return false;
@@ -39,8 +39,12 @@ function requette($cnx, $req, $param=[]){
     
 }
 
-function creer(){
-    
+function creer($cnx, $req, $param=[]){
+    $res = requete($cnx, $req, $param);
+    if($res===false){
+        return false;
+    }
+    return $cnx->lastInsertId();
 }
 
 /**
@@ -53,7 +57,7 @@ function creer(){
  *               de lecture de données SELECT. Si la requête échoue, un tableau vide est retourné.
  */
 function lire($cnx, $req, $param=[]){
-    $res = requette($cnx, $req, $param);
+    $res = requete($cnx, $req, $param);
     if($res===false) {
         return [];
     }
