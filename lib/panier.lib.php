@@ -40,18 +40,14 @@ function obtenirIdPanier($cnx, $code){
 
 function ajouterArticle($cnx, $idPanier, $idProduit){
     creer($cnx, "INSERT INTO panier_article VALUES (NULL, ?, 1, ?)", [$idProduit, $idPanier]);
+    
 }
 
-function obternirArticles(){
-
-}
-
-function modifierQuantiteArticle(){
-
-}
-
-function retirerArticle(){
-
+function obtenirDetailPanier($cnx, $idPanier){
+    $req = "SELECT panier_article. *, nom, prix, fichier_image
+            FROM panier_article JOIN produit ON prd_id = produit.id
+            WHERE pan_id=3;";
+return lire($cnx, $req, [$idPanier]);
 }
 
 ?>

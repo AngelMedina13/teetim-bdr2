@@ -1,5 +1,7 @@
 <?php
 // Inclure les fichiers de librairies requis
+session_start();
+
 include('lib/i18n.lib.php');
 include('lib/sql.lib.php');
 

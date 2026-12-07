@@ -1,4 +1,6 @@
 <?php
+//activer la session
+session_start();
 //Gérer toute l'interactivité du panier
 $action = $_GET['action'] ?? false;
 
@@ -6,7 +8,7 @@ include('lib/sql.lib.php');
 include('lib/panier.lib.php');
 
 $cnx = connexion();
-$idPanier = validerPanierSession($cnx);
+$idPanier = $_SESSION['idPanier'];
 
 switch($action){
     case 'ajouter':
@@ -31,4 +33,6 @@ switch($action){
 
 
 //Retourner l'utilisateur vers la page panier.php
+//redirection d'URL
+header("Location: panier.php");
 ?>
